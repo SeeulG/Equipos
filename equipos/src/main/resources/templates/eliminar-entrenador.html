@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Entrenador</title>
+</head>
+<body>
+
+<h2>¿Seguro que deseas eliminar este entrenador?</h2>
+
+<p><strong th:text="${entrenador.nombre}"></strong></p>
+
+<form th:action="@{/entrenadores/eliminar/{id}(id=${entrenador.id})}" method="post">
+    <button type="submit">Sí, eliminar</button>
+</form>
+
+<br/>
+<a th:href="@{/entrenadores}">Cancelar</a>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 60px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: block;
+            margin: 10px 0;
+            font-size: 18px;
+            color: #1a0dab;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sistema de Equipos</h1>
+
+<a th:href="@{/jugadores}">Ver Jugadores</a>
+<a th:href="@{/entrenadores}">Ver Entrenadores</a>
+
+</body>
+</html>

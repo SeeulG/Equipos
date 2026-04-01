@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrenadores</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { margin-bottom: 5px; }
+        .links { margin-bottom: 20px; }
+        .links a { color: #1a0dab; text-decoration: none; margin-right: 15px; }
+        .links a:hover { text-decoration: underline; }
+        table { border-collapse: collapse; min-width: 400px; }
+        th, td { border: 1px solid #ddd; padding: 8px 14px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        td a { color: #1a0dab; text-decoration: none; margin-right: 10px; }
+        td a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Entrenadores</h1>
+
+    <div class="links">
+        <a th:href="@{/}">Regresar</a>
+        <a th:href="@{/entrenadores/agregar}">Agregar Entrenador</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="entrenador : ${entrenadores}">
+                <td th:text="${entrenador.id}"></td>
+                <td th:text="${entrenador.nombre}"></td>
+                <td>
+                    <a th:href="@{/entrenadores/actualizar/{id}(id=${entrenador.id})}">Actualizar</a>
+                    <a th:href="@{/entrenadores/eliminar/{id}(id=${entrenador.id})}">Eliminar</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(entrenadores)}">
+                <td colspan="3" style="text-align:center; color:#888;">No hay entrenadores registrados.</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

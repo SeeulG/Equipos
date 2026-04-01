@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar Jugador</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input {
+            padding: 6px 10px; width: 250px;
+            border: 1px solid #ccc; border-radius: 4px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 16px; padding: 8px 20px;
+            background:#1a0dab; color:white; border:none;
+            border-radius:4px; cursor:pointer;
+        }
+        button:hover { background:#0d0680; }
+    </style>
+</head>
+<body>
+
+<h1>Actualizar Jugador</h1>
+<a th:href="@{/jugadores}">← Regresar</a>
+
+<form th:action="@{/jugadores/actualizar/{id}(id=${jugador.id})}" 
+      th:object="${jugador}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required/>
+
+    <label>Posición:</label>
+    <input type="text" th:field="*{posicion}" required/>
+
+    <label>Número:</label>
+    <input type="number" th:field="*{numero}" min="1" max="99" required/>
+
+    <br/>
+    <button type="submit">Actualizar</button>
+</form>
+
+</body>
+</html>

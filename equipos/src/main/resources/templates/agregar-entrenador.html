@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Entrenador</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input[type="text"] {
+            padding: 6px 10px; width: 250px; border: 1px solid #ccc;
+            border-radius: 4px; margin-top: 4px;
+        }
+        button { margin-top: 16px; padding: 8px 20px; background:#1a0dab;
+                 color:white; border:none; border-radius:4px; cursor:pointer; }
+        button:hover { background:#0d0680; }
+        a { color: #1a0dab; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Agregar Entrenador</h1>
+    <a th:href="@{/entrenadores}">← Regresar</a>
+
+    <form th:action="@{/entrenadores/agregar}" th:object="${entrenador}" method="post">
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" th:field="*{nombre}" placeholder="Ej: Guardiola" required/>
+
+        <br/>
+        <button type="submit">Guardar Entrenador</button>
+    </form>
+</body>
+</html>
